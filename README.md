@@ -142,8 +142,10 @@ curl -H "X-API-Key: $API_KEY" localhost:8000/api/v1/shorts/status/3f9c...
 
 ## Gemini 요금 등급과 모델
 
-- **씬 기획**은 무료 등급으로 됩니다. 기본값 `gemini-flash-latest`는 Google이 최신 Flash 모델로 자동 연결해 주는 별칭이라
-  특정 버전이 내려가도 404가 나지 않습니다. 과부하(503) 등으로 계속 실패하면 `LLM_FALLBACK_MODEL`(기본 `gemini-flash-lite-latest`)로
+- **씬 기획**은 무료 등급으로 됩니다. 기본값은 `gemini-3.6-flash`입니다 (2026-11-29 실제 키로 확인).
+  예전 기본값이던 `gemini-flash-latest` 같은 별칭은 없어져서, 모델이 내려가면 "모델을 찾을 수 없습니다(404)"가 납니다.
+  그때는 `.env`의 `LLM_MODEL`을 AI Studio 모델 목록에 있는 이름으로 바꾸세요.
+  과부하(503) 등으로 계속 실패하면 `LLM_FALLBACK_MODEL`(기본 `gemini-3.5-flash`)로
   한 번 더 시도합니다. 모델이 응답 없이 멈추면 모델당 `LLM_TIMEOUT_SEC`(기본 120초) 뒤에 예비 모델로 넘어가고,
   예비 모델도 응답하지 않으면 작업을 실패로 알립니다.
 - **AI 이미지 생성은 무료 등급 한도가 0**이라 결제를 켜야 합니다 (2026년 10월 실제 키로 확인). 결제를 켤 때는 AI Studio에서
